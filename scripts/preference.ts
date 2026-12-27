@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises'
 
-(async () => {
+;(async () => {
   const pkg = JSON.parse(await fs.readFile('./package.json', 'utf-8'))
   const languages = JSON.parse(await fs.readFile('./src/data/languages.json', 'utf-8'))
 
@@ -49,8 +49,33 @@ import fs from 'node:fs/promises'
       label: 'Read system text selection',
       description: 'Automatically get current text selection and translate',
     },
+    {
+      name: 'engine',
+      type: 'dropdown',
+      title: 'Translation Engine',
+      description: 'Choose the translation backend',
+      default: 'google',
+      required: false,
+      data: [
+        {
+          title: 'Google Translate',
+          value: 'google',
+        },
+        {
+          title: 'DeepL API (BYOK)',
+          value: 'deepl',
+        },
+      ],
+    },
+    {
+      name: 'deeplApiKey',
+      type: 'password',
+      title: 'DeepL API Key',
+      description: 'Required when using DeepL API (supports both Free :fx and Pro keys)',
+      required: false,
+    },
     ...langs,
   ]
 
-  await fs.writeFile('./package.json', JSON.stringify(pkg, null, 2))
+  await fs.writeFile('./package.json', `${JSON.stringify(pkg, null, 2)}\n`)
 })()
